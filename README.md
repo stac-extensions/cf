@@ -71,12 +71,13 @@ These dimensions would be defined in the `cube:dimensions` fields.
 
 If a data value is representative of variation over a combination of axes this approach is not sufficient \(e.g. the standard
 deviation of topographic height within a longitude-latitude gridbox would have `cell_methods="latitude: longitude: standard_deviation"`\).
-Such `cell_methods` cannot be described as per dimension methods in an array and would need a plain string representation.
+Such `cell_methods` cannot be described as per dimension methods. In this case, provide the CF `cell_methods` string
+as a single array element.
 
 ```json
 "cube:variables": {
   "some_variable": {
-    "cf:cell_methods": "latitude: longitude: standard_deviation",
+    "cf:cell_methods": ["latitude: longitude: standard_deviation"],
     "dimensions": [
         "latitude",
         "longitude"
